@@ -1,0 +1,17 @@
+playbook_name: basic_red_team_test
+
+steps:
+  - id: step1
+    action: scan
+    tool: nmap
+    target: 127.0.0.1
+
+    params:
+      flags: "-sT -Pn"
+
+  - id: step2
+    action: exploit
+    tool: metasploit
+    target: 127.0.0.1
+    params:
+      module: exploit/smb/mock

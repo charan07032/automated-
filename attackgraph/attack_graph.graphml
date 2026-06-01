@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d1" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d0" for="node" attr.name="node_type" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="host:192.168.1.10">
+      <data key="d0">host</data>
+    </node>
+    <node id="service:192.168.1.10:22:ssh">
+      <data key="d0">service</data>
+    </node>
+    <node id="service:192.168.1.10:80:http">
+      <data key="d0">service</data>
+    </node>
+    <node id="service:192.168.1.10:445:smb">
+      <data key="d0">service</data>
+    </node>
+    <node id="exploit:exploit/smb/mock">
+      <data key="d0">exploit</data>
+    </node>
+    <node id="host:127.0.0.1">
+      <data key="d0">host</data>
+    </node>
+    <edge source="host:192.168.1.10" target="service:192.168.1.10:22:ssh">
+      <data key="d1">exposes</data>
+    </edge>
+    <edge source="host:192.168.1.10" target="service:192.168.1.10:80:http">
+      <data key="d1">exposes</data>
+    </edge>
+    <edge source="host:192.168.1.10" target="service:192.168.1.10:445:smb">
+      <data key="d1">exposes</data>
+    </edge>
+    <edge source="host:192.168.1.10" target="exploit:exploit/smb/mock">
+      <data key="d1">attempts</data>
+    </edge>
+    <edge source="host:127.0.0.1" target="exploit:exploit/smb/mock">
+      <data key="d1">attempts</data>
+    </edge>
+  </graph>
+</graphml>
